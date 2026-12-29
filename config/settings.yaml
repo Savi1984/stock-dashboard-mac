@@ -1,0 +1,44 @@
+# App settings (no secrets). Edited by the Settings page.
+history_years: 10            # FR-2 backfill depth
+news_lookback_days: 30       # how far back to fetch news/social on first load
+filings_lookback_days: 365
+retention_days: 90           # FR-22 rolling window for news, filings and social
+stale_after_days: 1          # FR-3 stale flag (trading days)
+auto_update_on_open: false   # FR-10
+ai:                          # FR-23 AI summaries of news
+  enabled: false             # run automatically after each update
+  backend: claude_code       # claude_code = your Claude Pro/Max via Claude Code; api = ANTHROPIC_API_KEY
+  claude_code_model: haiku   # haiku | sonnet | opus
+  api_model: claude-opus-5-5
+  summarize_articles: true   # 2-3 sentence summary per article, written once
+  daily_summary: true        # one summary per ticker per day
+  recent_days: 7             # older items are not summarised
+  max_articles_per_run: 40   # per ticker per run
+signal_profile: contrarian  # dividend | long_term | medium | short (Signals page)
+base_currency: SGD          # portfolio totals are converted into this currency
+ideas:                       # Ideas page: daily top picks
+  universes: [SP500, NDX100, TSX60, STI30, WATCHLIST]
+  top_n: 10
+  min_coverage: 0.5          # share of a profile's rules that must have data
+  min_dollar_volume: 2000000 # median 20-day traded value (listing currency)
+  history_years: 5           # price history for screened stocks not on the watchlist
+  fundamentals_every_days: 7
+  ai_notes: true             # Claude-written note per pick (AI summaries engine)
+smart_money:
+  insider_backfill_days: 30
+  congress_backfill_days: 120
+  funds_quarters: 2
+industries:                  # Industries page (v2 FR-30..FR-35)
+  profiles_per_run: 100      # stocks classified (sector/industry lookup) per build
+macro:
+  series: [T10Y2Y, UNRATE, INDPRO, RSAFS, PCE, REVOLSL, DRCCLACBS, UMCSENT]  # FRED: economy phase + consumer health
+alerts:
+  near_pct: 0.03             # alert when the price is within 3% of a saved buy/sell/stop level
+contrarian:                  # value-trap guardrails for the Contrarian profile (v2 FR-55)
+  require_profit_or_fcf: true
+  max_debt_to_equity: 200    # percent; financials exempt
+  no_dividend_cut: true
+backtest:
+  cost_bps: {US: 5, TSX: 5, TSXV: 10, SGX: 20, HKEX: 20, CSE: 112}  # commission per side; SG/HK include stamp duty and fees; CSE ~1.12% all-in
+  slippage_bps: 5
+auto_daily_on_open: false     # start the daily run when the app opens

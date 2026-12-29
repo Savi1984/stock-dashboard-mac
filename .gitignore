@@ -1,0 +1,19 @@
+# Secrets: only .env.example (empty template) is committed
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Personal data: database, backups, logs, AI workdir (recreated empty on first run)
+data/
+logs/
+*.db
+*.db-shm
+*.db-wal
+
+# Environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store

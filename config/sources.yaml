@@ -1,0 +1,113 @@
+# Data providers per category. The first enabled provider that covers the
+# ticker's market and succeeds wins; the next one is tried on failure.
+# Order in each list = priority. No secrets here: api_key_env names a variable in .env.
+# Edited by the Settings page; comments are preserved.
+
+prices:
+  providers:
+    - name: cse                       # Colombo: Yahoo's CSE prices stopped updating in Feb 2026
+      enabled: true
+      rate_limit_per_min: 40
+      timeout: 30
+      retries: 2
+      markets: [CSE]
+    - name: yfinance
+      enabled: true
+      rate_limit_per_min: 30
+      timeout: 20
+      retries: 2
+      markets: [ALL]              # ALL = every market
+    - name: alpha_vantage
+      enabled: false
+      api_key_env: ALPHA_VANTAGE_KEY
+      rate_limit_per_min: 5
+      timeout: 20
+      retries: 1
+      markets: [US]
+
+fundamentals:
+  providers:
+    - name: cse                       # live CSE figures + Yahoo's (still current) statements
+      enabled: true
+      rate_limit_per_min: 40
+      timeout: 30
+      retries: 2
+      markets: [CSE]
+    - name: yfinance
+      enabled: true
+      rate_limit_per_min: 30
+      timeout: 30
+      retries: 2
+      markets: [ALL]              # ALL = every market
+    - name: alpha_vantage
+      enabled: false
+      api_key_env: ALPHA_VANTAGE_KEY
+      rate_limit_per_min: 5
+      timeout: 20
+      retries: 1
+      markets: [US]
+
+news:
+  providers:
+    - name: finnhub
+      enabled: true
+      api_key_env: FINNHUB_KEY
+      rate_limit_per_min: 50
+      timeout: 15
+      retries: 2
+      markets: [US]
+    - name: yfinance_news
+      enabled: true
+      rate_limit_per_min: 30
+      timeout: 15
+      retries: 1
+      markets: [ALL]              # ALL = every market
+    - name: alpha_vantage_news
+      enabled: false
+      api_key_env: ALPHA_VANTAGE_KEY
+      rate_limit_per_min: 5
+      timeout: 20
+      retries: 1
+      markets: [US]
+
+filings:
+  providers:
+    - name: sec_edgar
+      enabled: true
+      user_agent_env: SEC_USER_AGENT   # SEC requires "Name email@example.com"
+      forms: [10-K, 10-Q, 8-K, 20-F, 6-K, 40-F, DEF 14A, S-1, SC 13D, SC 13G]
+      rate_limit_per_min: 300
+      timeout: 20
+      retries: 2
+      markets: [US]
+    - name: sgx_announcements
+      enabled: false                   # experimental: needs SGX_AUTH_TOKEN, access method to confirm
+      auth_token_env: SGX_AUTH_TOKEN
+      rate_limit_per_min: 20
+      timeout: 20
+      retries: 1
+      markets: [SGX]
+    - name: cse_announcements          # Colombo: company announcements from cse.lk (PDF links)
+      enabled: true
+      rate_limit_per_min: 20
+      timeout: 30
+      retries: 2
+      markets: [CSE]
+
+social:
+  providers:
+    - name: reddit
+      enabled: false                   # verify Reddit Data API terms before enabling
+      client_id_env: REDDIT_CLIENT_ID
+      client_secret_env: REDDIT_CLIENT_SECRET
+      subreddits: [stocks, investing, singaporefi]
+      rate_limit_per_min: 30
+      timeout: 15
+      retries: 1
+      markets: [ALL]              # ALL = every market
+    - name: stocktwits
+      enabled: false                   # verify StockTwits access terms before enabling
+      rate_limit_per_min: 30
+      timeout: 15
+      retries: 1
+      markets: [US]

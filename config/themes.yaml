@@ -1,0 +1,28 @@
+# Investment themes for the Trends page (v2 FR-76). Edit freely or use the Trends page.
+# keywords: matched as whole words in stored news headlines and summaries (case-insensitive).
+# tickers: the theme basket (equal weight); stored automatically so their prices update daily.
+themes:
+  - name: Artificial intelligence
+    keywords: [artificial intelligence, AI, generative AI, ChatGPT, OpenAI, Anthropic, LLM, AI chips]
+    tickers: [NVDA, MSFT, GOOGL, META, AMD, PLTR, AVGO, ORCL]
+  - name: Semiconductors
+    keywords: [semiconductor, semiconductors, chipmaker, chipmakers, chips, foundry, TSMC, wafer]
+    tickers: [SMH, NVDA, AMD, AVGO, TSM, ASML, MU, QCOM]
+  - name: Nuclear and uranium
+    keywords: [nuclear, uranium, reactor, reactors, small modular reactor, SMR]
+    tickers: [URA, CCJ, CEG, VST, OKLO, SMR, BWXT, LEU]
+  - name: Obesity drugs
+    keywords: [obesity, weight loss, weight-loss, GLP-1, Wegovy, Ozempic, Zepbound, Mounjaro]
+    tickers: [LLY, NVO, VKTX, AMGN]
+  - name: Defence
+    keywords: [defense, defence, military, Pentagon, NATO, missile, missiles, drone, drones]
+    tickers: [ITA, LMT, RTX, NOC, GD, LHX]
+  - name: Crypto
+    keywords: [bitcoin, crypto, cryptocurrency, ethereum, stablecoin, stablecoins, blockchain]
+    tickers: [IBIT, COIN, MSTR, MARA, RIOT, HOOD]
+  - name: Data centres and power
+    keywords: [data center, data centers, data centre, data centres, power demand, electricity demand, grid]
+    tickers: [VRT, ETN, EQIX, DLR, CEG, VST, ANET]
+  - name: Robotics
+    keywords: [robot, robots, robotics, humanoid, automation, Optimus]
+    tickers: [BOTZ, ISRG, TER, ROK, SYM, TSLA]

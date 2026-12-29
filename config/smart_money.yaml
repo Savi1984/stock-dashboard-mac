@@ -1,0 +1,86 @@
+# "Smart money" sources for the Ideas and Smart money pages. Edit freely.
+
+# Investors whose quarterly 13F holdings are tracked (SEC CIK numbers, verified 2026-10-19).
+# 13F filings are due 45 days after each quarter end, so holdings are always delayed.
+funds:
+  - {name: Berkshire Hathaway (Warren Buffett), cik: 1067983}
+  - {name: Pershing Square (Bill Ackman), cik: 1336528}
+  - {name: Scion (Michael Burry), cik: 1649339, note: stopped filing after Q3 2025}
+  - {name: Bridgewater (Ray Dalio), cik: 1350694}
+  - {name: Duquesne (Stanley Druckenmiller), cik: 1536411}
+  - {name: Appaloosa (David Tepper), cik: 1656456}
+  - {name: Baupost (Seth Klarman), cik: 1061768}
+  - {name: Third Point (Dan Loeb), cik: 1040273}
+  - {name: Icahn (Carl Icahn), cik: 921669}
+  - {name: Himalaya (Li Lu), cik: 1709323}
+  - {name: Markel (Tom Gayner), cik: 1096343}
+  - {name: Fundsmith (Terry Smith), cik: 1569205}
+  - {name: ARK (Cathie Wood), cik: 1697748}
+  - {name: Tiger Global, cik: 1167483}
+
+# People whose insider (Form 4) filings are captured for ANY company, not just the screened
+# universe. Matched case-insensitively against the reporting owner's name.
+# Note: Form 4 only covers people who are officers, directors or 10% owners of a company.
+people:
+  - Trump            # Trump family members who are directors/10% owners (e.g. Trump Media, DJT)
+  - Musk Elon        # administration-linked company insiders (v2 FR-70)
+  - Thiel Peter
+  - Ellison Lawrence
+  - Andreessen Marc
+  - Sacks David
+
+# Administration officials whose OGE Form 278-T transaction reports are collected (v2 FR-69, FR-71).
+# oge_name must match the name on OGE's disclosure search exactly. Edit here or in Settings.
+administration:
+  - {oge_name: "Trump, Donald J", role: President, group: Trump family, enabled: true}
+  - {oge_name: "Vance, JD", role: Vice President, group: White House, enabled: true}
+  - {oge_name: "Bessent, Scott", role: Treasury Secretary, group: Cabinet, enabled: true}
+  - {oge_name: "Lutnick, Howard", role: Commerce Secretary, group: Cabinet, enabled: true}
+  - {oge_name: "Rubio, Marco", role: Secretary of State, group: Cabinet, enabled: true}
+  - {oge_name: "Hegseth, Pete", role: Defense Secretary, group: Cabinet, enabled: true}
+  - {oge_name: "Burgum, Douglas J", role: Interior Secretary, group: Cabinet, enabled: true}
+  - {oge_name: "Wright, Christopher A", role: Energy Secretary, group: Cabinet, enabled: true}
+  - {oge_name: "Kennedy, Robert F", role: Health Secretary, group: Cabinet, enabled: true}
+  - {oge_name: "Bondi, Pam", role: Attorney General, group: Cabinet, enabled: true}
+  - {oge_name: "Noem, Kristi", role: Homeland Security Secretary, group: Cabinet, enabled: true}
+  - {oge_name: "Duffy, Sean", role: Transportation Secretary, group: Cabinet, enabled: true}
+  - {oge_name: "McMahon, Linda E", role: Education Secretary, group: Cabinet, enabled: true}
+  - {oge_name: "Chavez-DeRemer, Lori", role: Labor Secretary, group: Cabinet, enabled: true}
+  - {oge_name: "Collins, Doug", role: Veterans Affairs Secretary, group: Cabinet, enabled: true}
+  - {oge_name: "Zeldin, Lee", role: EPA Administrator, group: Cabinet, enabled: true}
+  - {oge_name: "Loeffler, Kelly", role: SBA Administrator, group: Cabinet, enabled: true}
+  - {oge_name: "Greer, Jamieson", role: Trade Representative, group: Cabinet, enabled: true}
+  - {oge_name: "Vought, Russell", role: OMB Director, group: Cabinet, enabled: true}
+  - {oge_name: "Gabbard, Tulsi", role: Director of National Intelligence, group: Cabinet, enabled: true}
+  - {oge_name: "Ratcliffe, John L", role: CIA Director, group: Cabinet, enabled: true}
+  - {oge_name: "Bisignano, Frank J", role: Social Security Commissioner, group: Cabinet, enabled: true}
+  - {oge_name: "Wiles, Susie", role: Chief of Staff, group: White House, enabled: true}
+  - {oge_name: "Hassett, Kevin A", role: National Economic Council Director, group: White House, enabled: true}
+  - {oge_name: "Navarro, Peter K", role: Trade adviser, group: White House, enabled: true}
+  - {oge_name: "Witkoff, Steven C", role: Special Envoy, group: White House, enabled: true}
+  - {oge_name: "Sacks, David O", role: AI and crypto adviser, group: White House, enabled: true}
+  - {oge_name: "Waltz, Michael", role: UN Ambassador, group: White House, enabled: true}
+  - {oge_name: "Rollins, Brooke L", role: Agriculture Secretary, group: Cabinet, enabled: true}
+  - {oge_name: "Miran, Stephen I", role: Fed Governor, group: Federal Reserve, enabled: true}
+  - {oge_name: "Warsh, Kevin", role: Fed Chair, group: Federal Reserve, enabled: true}
+  - {oge_name: "Atkins, Paul", role: SEC Chair, group: Regulators, enabled: true}
+
+# Companies with documented ties to the administration, shown as a watch group (v2 FR-72).
+# Nothing is added automatically; edit freely.
+linked_companies:
+  - {symbol: DJT, why: "Trump Media & Technology Group: majority owned by a trust of Donald J. Trump"}
+  - {symbol: TSLA, why: "Tesla: CEO Elon Musk led DOGE in 2025"}
+  - {symbol: PLTR, why: "Palantir: co-founded and chaired by Peter Thiel; large federal contracts"}
+  - {symbol: ORCL, why: "Oracle: chaired by Larry Ellison, a close ally"}
+  - {symbol: BGC, why: "BGC Group: formerly chaired by Commerce Secretary Howard Lutnick (stake sold in 2025)"}
+
+# Topics searched for market-wide news (stored under "MARKET" and summarised like ticker news).
+market_news_topics:
+  - stock market today
+  - Federal Reserve interest rates
+  - S&P 500
+  - Nasdaq
+  - Singapore stocks STI
+  - Berkshire Hathaway
+  - Trump tariffs stocks
+  - earnings season

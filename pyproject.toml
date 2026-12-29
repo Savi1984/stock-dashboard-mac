@@ -1,0 +1,32 @@
+[project]
+name = "stock-dashboard"
+version = "0.1.0"
+description = "Personal, locally hosted stock research dashboard"
+requires-python = ">=3.12"
+dependencies = [
+    "streamlit>=1.40",
+    "plotly>=5.20",
+    "pandas>=2.2",
+    "sqlalchemy>=2.0",
+    "alembic>=1.13",
+    "yfinance>=0.2.50",
+    "requests>=2.31",
+    "beautifulsoup4>=4.12",
+    "pypdf>=4.0",
+    "ruamel.yaml>=0.18",
+    "python-dotenv>=1.0",
+    "holidays>=0.60,<1.0",
+]
+
+[project.optional-dependencies]
+ai = ["anthropic>=0.70"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

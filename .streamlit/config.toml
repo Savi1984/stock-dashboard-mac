@@ -1,0 +1,14 @@
+[server]
+address = "localhost"
+headless = true
+port = 8502
+
+[browser]
+gatherUsageStats = false
+serverAddress = "localhost"
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
